@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.1.0 |
+| バージョン | 1.1.1 |
 | 状態 | 公開中 |
 | 稼働先 | [mikuji.vercel.app](https://mikuji.vercel.app) |
 | 実装 | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）＋ Windows 版（.NET 8 / WinForms） |
@@ -50,7 +50,7 @@
 - 素のHTML/CSS/JavaScriptのみ。外部リソース・ライブラリ・Webフォント不使用（日本語フォントはシステムフォントスタック）。
 - 決定的乱数：FNV-1aハッシュ＋mulberry32。シードは `mikuji|日付|名前`。
 - ストリーク判定：最終訪問日が昨日なら+1、今日なら維持、それ以外は1にリセット。
-- Service Worker（`sw.js`）：同一オリジンのGETをキャッシュ（キャッシュ名 `mikuji-v2`、stale-while-revalidate方式）。
+- Service Worker（`sw.js`）：同一オリジンのGETをキャッシュ（キャッシュ名 `mikuji-v3`、stale-while-revalidate方式）。
 - アイコンは角丸の赤背景＋白文字「運」の PNG（192px / 512px）。
 
 ## 🧪 テスト

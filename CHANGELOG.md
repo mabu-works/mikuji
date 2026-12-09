@@ -2,6 +2,14 @@
 
 更新履歴はこのファイルに記録します。
 
+## v1.1.1（2026-12-09）
+
+### 変更
+
+- コード整形の基準として `.prettierrc.json`（printWidth 100、インデント2、ダブルクォート、セミコロンあり、末尾カンマ all）と `.editorconfig`（UTF-8 / LF / インデント2 / 最終行に改行）を追加し、`index.html` / `style.css` / `app.js` / `sw.js` / `tests/fortune.test.js` / `manifest.webmanifest` / `package.json` を Prettier 3 で整形。整形は見た目のみで、ロジック・文言・スタイルの値（数値表記 `0.10` → `0.1` の正規化を除く）は変更なし。単体テストは全21件パス。
+- ディレクトリ構造を見直し、sabasute など小規模ツールサイト群の型（ルートに `index.html` / `style.css` / `app.js` / `sw.js` / `manifest.webmanifest`、アイコンは `icons/`、テストは `tests/`）と既に一致していることを確認したため、公開URLと資産パスは変更しない（`app.js` の `js/` への移動は、テスト・Service Worker・`package.json` の参照を壊すリスクに対して利益がないため見送り）。
+- Service Worker のキャッシュ名を `mikuji-v2` から `mikuji-v3` に変更（整形で資産の内容が変わるため。有効化時に旧キャッシュは削除される）。
+
 ## v1.1.0（2026-12-09）
 
 ### 変更

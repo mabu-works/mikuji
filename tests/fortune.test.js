@@ -100,9 +100,12 @@ test("fortune ranks and weights are exactly the seven defined ranks", () => {
       ["末吉", 14],
       ["凶", 12],
       ["大凶", 6],
-    ]
+    ],
   );
-  assert.equal(FORTUNES.reduce((s, f) => s + f.weight, 0), 100);
+  assert.equal(
+    FORTUNES.reduce((s, f) => s + f.weight, 0),
+    100,
+  );
 });
 
 test("content pools have the expected sizes and no duplicates", () => {
@@ -167,7 +170,11 @@ test("computeFortune reproduces the golden results of the previous implementatio
 });
 
 test("computeFortune is deterministic and every field comes from its pool", () => {
-  for (const [name, date] of [["", "2026-11-28"], ["誰か", "2027-05-03"], ["x", "2025-02-14"]]) {
+  for (const [name, date] of [
+    ["", "2026-11-28"],
+    ["誰か", "2027-05-03"],
+    ["x", "2025-02-14"],
+  ]) {
     const r1 = computeFortune(name, date);
     const r2 = computeFortune(name, date);
     assert.deepEqual(r1, r2);
@@ -189,13 +196,13 @@ test("rank distribution over 3650 days matches the golden counts", () => {
     counts[f] = (counts[f] || 0) + 1;
   }
   assert.deepEqual(counts, {
-    "大吉": 387,
-    "中吉": 624,
-    "小吉": 644,
-    "吉": 784,
-    "末吉": 513,
-    "凶": 452,
-    "大凶": 246,
+    大吉: 387,
+    中吉: 624,
+    小吉: 644,
+    吉: 784,
+    末吉: 513,
+    凶: 452,
+    大凶: 246,
   });
 });
 
@@ -297,7 +304,7 @@ test("buildShareText matches the shared post format", () => {
   const result = computeFortune("", "2026-11-28");
   assert.equal(
     buildShareText(result),
-    "2026-11-28 の運勢は「小吉」でした！ ラッキーアイテムは鍵。 #おみくじ"
+    "2026-11-28 の運勢は「小吉」でした！ ラッキーアイテムは鍵。 #おみくじ",
   );
 });
 

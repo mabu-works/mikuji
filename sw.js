@@ -3,7 +3,7 @@
 // ==========================================
 
 // キャッシュ名（アプリの版に合わせて更新する）
-const CACHE_NAME = "mikuji-v2";
+const CACHE_NAME = "mikuji-v3";
 
 // キャッシュするアプリの資産一覧
 const ASSETS = [
@@ -18,18 +18,18 @@ const ASSETS = [
 
 // インストール時にアプリの資産をキャッシュへ保存する
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
   self.skipWaiting();
 });
 
 // 有効化時に古いキャッシュを削除する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))),
+      ),
   );
   self.clients.claim();
 });
@@ -52,6 +52,6 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => cached);
       return cached || network;
-    })
+    }),
   );
 });
